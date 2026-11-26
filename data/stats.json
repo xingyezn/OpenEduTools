@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-25T09:45:13+08:00",
+  "updated_at": "2026-11-26T09:19:23+08:00",
   "summary": {
     "total_opens": 65,
     "total_uses": 39,
@@ -116,10 +116,7 @@
       ]
     },
     "last_7_days": {
-      "most_used": [
-        "projectile-lab",
-        "random-picker"
-      ],
+      "most_used": [],
       "most_favorited": []
     }
   }
