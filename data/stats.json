@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-11-26T09:19:23+08:00",
+  "updated_at": "2026-11-27T09:17:22+08:00",
   "summary": {
-    "total_opens": 65,
-    "total_uses": 39,
+    "total_opens": 68,
+    "total_uses": 43,
     "total_favorites": 11
   },
   "tools": {
     "circuit-lab": {
-      "opens": 1,
-      "uses": 0,
+      "opens": 2,
+      "uses": 2,
       "favorites": 0,
       "shares": 0
     },
@@ -22,7 +22,7 @@
       "opens": 10,
       "uses": 4,
       "favorites": 1,
-      "shares": 1
+      "shares": 2
     },
     "handwriting-digits": {
       "opens": 7,
@@ -67,8 +67,8 @@
       "shares": 0
     },
     "random-group": {
-      "opens": 3,
-      "uses": 0,
+      "opens": 4,
+      "uses": 1,
       "favorites": 1,
       "shares": 0
     },
@@ -79,8 +79,8 @@
       "shares": 0
     },
     "score-statistics": {
-      "opens": 3,
-      "uses": 0,
+      "opens": 4,
+      "uses": 1,
       "favorites": 0,
       "shares": 0
     },
@@ -101,7 +101,9 @@
         "handwriting-digits",
         "markdown-to-word",
         "noise-meter",
-        "projectile-lab"
+        "circuit-lab",
+        "projectile-lab",
+        "random-group"
       ],
       "most_favorited": [
         "classroom-timer",
@@ -116,7 +118,11 @@
       ]
     },
     "last_7_days": {
-      "most_used": [],
+      "most_used": [
+        "circuit-lab",
+        "random-group",
+        "score-statistics"
+      ],
       "most_favorited": []
     }
   }
