@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T22:43:17+08:00",
+  "updated_at": "2026-12-04T03:09:58+08:00",
   "summary": {
     "total_opens": 82,
     "total_uses": 47,
@@ -126,10 +126,7 @@
     "last_7_days": {
       "most_used": [
         "fullscreen-clock",
-        "circuit-lab",
-        "noise-meter",
-        "random-group",
-        "score-statistics"
+        "noise-meter"
       ],
       "most_favorited": []
     }
