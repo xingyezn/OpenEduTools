@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-05T08:22:58+08:00",
+  "updated_at": "2026-12-06T07:37:26+08:00",
   "summary": {
-    "total_opens": 82,
-    "total_uses": 47,
+    "total_opens": 87,
+    "total_uses": 51,
     "total_favorites": 11
   },
   "tools": {
@@ -19,8 +19,8 @@
       "shares": 0
     },
     "fullscreen-clock": {
-      "opens": 12,
-      "uses": 7,
+      "opens": 13,
+      "uses": 8,
       "favorites": 1,
       "shares": 2
     },
@@ -43,8 +43,8 @@
       "shares": 0
     },
     "noise-meter": {
-      "opens": 5,
-      "uses": 4,
+      "opens": 6,
+      "uses": 5,
       "favorites": 1,
       "shares": 1
     },
@@ -55,8 +55,8 @@
       "shares": 0
     },
     "pomodoro-timer": {
-      "opens": 1,
-      "uses": 0,
+      "opens": 2,
+      "uses": 1,
       "favorites": 1,
       "shares": 1
     },
@@ -73,13 +73,13 @@
       "shares": 0
     },
     "random-picker": {
-      "opens": 12,
-      "uses": 5,
+      "opens": 13,
+      "uses": 6,
       "favorites": 1,
       "shares": 0
     },
     "score-statistics": {
-      "opens": 5,
+      "opens": 6,
       "uses": 1,
       "favorites": 0,
       "shares": 0
@@ -101,15 +101,15 @@
     "all_time": {
       "most_used": [
         "pdf-toolkit",
-        "image-editor",
         "fullscreen-clock",
+        "image-editor",
         "random-picker",
-        "handwriting-digits",
         "noise-meter",
+        "handwriting-digits",
         "markdown-to-word",
         "circuit-lab",
-        "projectile-lab",
-        "random-group"
+        "pomodoro-timer",
+        "projectile-lab"
       ],
       "most_favorited": [
         "classroom-timer",
@@ -126,7 +126,9 @@
     "last_7_days": {
       "most_used": [
         "fullscreen-clock",
-        "noise-meter"
+        "noise-meter",
+        "pomodoro-timer",
+        "random-picker"
       ],
       "most_favorited": []
     }
