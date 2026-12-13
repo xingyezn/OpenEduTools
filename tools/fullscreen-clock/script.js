@@ -36,26 +36,31 @@
   if (typeof document === 'undefined') return;
 
   const elements = Object.fromEntries(['use24', 'showSeconds', 'showDate', 'endTime', 'status', 'clockTime', 'clockDate', 'clockCountdown', 'fullscreenBtn', 'clockStage'].map((id) => [id, document.getElementById(id)]));
-  const settings = { use24: true, showSeconds: true, showDate: true, endTime: '' };
+  const settings = { use24: true, showSeconds: true, showDate: true, endTime: '', deadlineAt: null };
   let timer = 0;
 
   function setStatus(message, kind = '') { elements.status.textContent = message; elements.status.dataset.kind = kind; }
   function persist() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* 存储不可用时忽略 */ } }
   function load() {
     try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && typeof saved === 'object') Object.assign(settings, saved); } catch { /* 忽略损坏数据 */ }
+    if (typeof settings.endTime !== 'string') settings.endTime = '';
+    if (!settings.endTime || !Number.isFinite(settings.deadlineAt)) {
+      // Migrate older settings that saved only the time of day.
+      settings.deadlineAt = parseEndTime(new Date(), settings.endTime)?.getTime() ?? null;
+      if (settings.deadlineAt !== null) persist();
+    }
     elements.use24.checked = settings.use24 !== false;
     elements.showSeconds.checked = settings.showSeconds !== false;
     elements.showDate.checked = settings.showDate !== false;
-    elements.endTime.value = typeof settings.endTime === 'string' ? settings.endTime : '';
+    elements.endTime.value = settings.endTime;
   }
   function render() {
     const now = new Date();
     elements.clockTime.textContent = formatTime(now, { use24: settings.use24, showSeconds: settings.showSeconds });
     elements.clockDate.textContent = settings.showDate ? formatDate(now) : '';
     elements.clockDate.hidden = !settings.showDate;
-    const end = parseEndTime(now, settings.endTime);
-    if (end) {
-      const remaining = end.getTime() - now.getTime();
+    if (Number.isFinite(settings.deadlineAt)) {
+      const remaining = settings.deadlineAt - now.getTime();
       elements.clockCountdown.hidden = false;
       elements.clockCountdown.classList.toggle('is-done', remaining <= 0);
       elements.clockCountdown.innerHTML = '';
@@ -79,7 +84,14 @@
   }
   function syncSetting(event) {
     const target = event.currentTarget;
-    settings[target.id] = target.type === 'checkbox' ? target.checked : target.value;
+    if (target.id === 'endTime') {
+      if (target.value !== settings.endTime) {
+        settings.endTime = target.value;
+        settings.deadlineAt = parseEndTime(new Date(), target.value)?.getTime() ?? null;
+      }
+    } else {
+      settings[target.id] = target.checked;
+    }
     persist(); render();
   }
   elements.use24.addEventListener('change', syncSetting);
