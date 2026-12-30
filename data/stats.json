@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T06:56:42+08:00",
+  "updated_at": "2026-12-31T07:54:47+08:00",
   "summary": {
     "total_opens": 108,
     "total_uses": 53,
@@ -124,10 +124,7 @@
       ]
     },
     "last_7_days": {
-      "most_used": [
-        "fullscreen-clock",
-        "noise-meter"
-      ],
+      "most_used": [],
       "most_favorited": []
     }
   }
